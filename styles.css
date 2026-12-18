@@ -255,8 +255,8 @@ a:hover .arrow, a:focus-visible .arrow { transform: translateX(4px); }
 .plan { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 28px 24px 24px; display: flex; flex-direction: column; gap: 14px; transition: border-color 300ms; }
 .plan:hover { border-color: var(--line-2); }
 .plan h3 { font-size: var(--step-body); font-weight: 600; }
-.plan__price { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
-.plan__price span { font-size: var(--step-small); font-weight: 400; color: var(--ink-soft); margin-left: 4px; letter-spacing: 0; }
+.plan__price { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; white-space: nowrap; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 4px; font-variant-numeric: tabular-nums; }
+.plan__price span { font-size: var(--step-small); font-weight: 400; color: var(--ink-soft); letter-spacing: 0; }
 .plan__for { color: var(--ink-soft); font-size: var(--step-small); }
 .plan ul { display: grid; gap: 8px; padding-top: 14px; border-top: 1px solid var(--line); margin-bottom: 8px; }
 .plan li { font-size: var(--step-small); padding-left: 22px; position: relative; }
@@ -291,6 +291,7 @@ a:hover .arrow, a:focus-visible .arrow { transform: translateX(4px); }
 .faq details[open] summary i::after { transform: rotate(0deg); }
 .faq__a { padding: 0 22px 22px; }
 .faq__a p { color: var(--ink-soft); max-width: 62ch; }
+.faq__a p + p { margin-top: 12px; }
 .faq details::details-content { block-size: 0; overflow: hidden; transition: block-size 420ms var(--ease-out), content-visibility 420ms allow-discrete; }
 .faq details[open]::details-content { block-size: auto; }
 @supports (interpolate-size: allow-keywords) { :root { interpolate-size: allow-keywords; } }
@@ -347,6 +348,10 @@ a:hover .arrow, a:focus-visible .arrow { transform: translateX(4px); }
 @keyframes twinkle { 0%, 82%, 100% { scale: 1; rotate: 0deg; } 90% { scale: 1.2; rotate: 45deg; } 95% { scale: .92; rotate: 90deg; } }
 
 /* Tablet */
+@media (max-width: 1180px) {
+  .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (max-width: 1020px) {
   .nav__links { display: none; }
   .hero { padding-top: 132px; }
