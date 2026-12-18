@@ -1,0 +1,17 @@
+# Claude / tooling
+.claude/
+claude/
+CLAUDE.md
+CLAUDE.local.md
+graphify-out/
+.taste-skill/
+.vercel/
+
+# Internal documents and raw source artwork
+*.docx
+Fedra Logo with Blue Sparkle*.png
+Fedra Star Tech Logo.png
+
+# OS
+.DS_Store
+Thumbs.db
