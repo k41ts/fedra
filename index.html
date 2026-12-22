@@ -3,22 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Fedra · Technology partner untuk bisnis di Indonesia</title>
-<meta name="description" content="Fedra membangun web app, aplikasi mobile, otomasi, integrasi sistem, dan AI untuk bisnis yang belum punya tim IT sendiri. Scope, biaya, dan jadwal tertulis sebelum kerja dimulai.">
-<meta name="theme-color" content="#04060c">
-<meta property="og:title" content="Fedra · Technology partner untuk bisnis di Indonesia">
-<meta property="og:description" content="Web app, otomasi, integrasi sistem, dan AI. Scope, biaya, dan jadwal tertulis sebelum kerja dimulai.">
-<meta property="og:image" content="assets/og.png">
+<title>Fedra · Web app, aplikasi, dan otomasi untuk bisnis di Indonesia</title>
+<meta name="description" content="Fedra membuat web app, aplikasi mobile, otomasi, dan integrasi sistem untuk bisnis yang belum punya tim IT. Biaya, jadwal, dan hasilnya tertulis sebelum kerja dimulai.">
+<meta name="theme-color" content="#005bff">
+<link rel="canonical" href="https://fedra.id/">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:url" content="https://fedra.id/">
+<meta property="og:title" content="Fedra · Berhenti rekap manual tiap sore">
+<meta property="og:description" content="Web app, aplikasi, dan otomasi untuk bisnis yang belum punya tim IT. Biaya, jadwal, dan hasilnya tertulis sebelum kerja dimulai.">
+<meta property="og:image" content="https://fedra.id/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fedra. Berhenti rekap manual tiap sore.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/sparkle.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://api.fontshare.com">
-<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","name":"Fedra","description":"Technology partner: web app, aplikasi mobile, otomasi bisnis, integrasi sistem, AI, dan technology advisory untuk bisnis di Indonesia.","areaServed":"ID","email":"halo@fedra.id","logo":"assets/og.png"}
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Fedra","url":"https://fedra.id/","description":"Web app, aplikasi mobile, otomasi bisnis, integrasi sistem, dan AI untuk bisnis di Indonesia.","areaServed":"ID","email":"halo@fedra.id","logo":"https://fedra.id/assets/og.png"}
 </script>
 </head>
 <body>
@@ -30,416 +35,205 @@
 
 <header class="nav" data-nav>
   <div class="wrap nav__in">
-    <a class="nav__brand" href="#top" aria-label="Fedra, ke atas halaman">
-      <img src="assets/fedra-wordmark.png" alt="" width="1792" height="262">
-      <svg class="spark nav__spark" aria-hidden="true"><use href="#spark"/></svg>
-    </a>
+    <a class="logo" href="#top" aria-label="Fedra, ke atas halaman"><span class="logo__word"></span><svg class="logo__spark" aria-hidden="true"><use href="#spark"/></svg></a>
     <nav class="nav__links" aria-label="Utama">
-      <a href="#layanan">Layanan</a>
+      <a href="#layanan">Layanan dan harga</a>
+      <a href="#contoh">Contoh</a>
       <a href="#cara-kerja">Cara kerja</a>
-      <a href="#harga">Harga</a>
-      <a href="#faq">FAQ</a>
+      <a href="#faq">Tanya jawab</a>
     </nav>
-    <a class="btn btn--accent btn--sm" href="mailto:halo@fedra.id?subject=Diskusi%20proyek%20dengan%20Fedra">Jadwalkan diskusi</a>
+    <a class="btn nav__cta" href="#kontak">Hubungi kami</a>
+    <details class="menu" data-menu>
+      <summary>Menu</summary>
+      <nav class="menu__panel" aria-label="Menu">
+        <a href="#layanan">Layanan dan harga</a>
+        <a href="#contoh">Contoh</a>
+        <a href="#cara-kerja">Cara kerja</a>
+        <a href="#perawatan">Perawatan</a>
+        <a href="#faq">Tanya jawab</a>
+        <a href="#kontak">Hubungi kami</a>
+      </nav>
+    </details>
   </div>
 </header>
 
 <main id="main">
 
-<!-- Hero -->
+<!-- Hero: the paper nota that gets typed up again every afternoon -->
 <section class="hero" id="top" aria-labelledby="hero-h">
-  <div class="hero__glow" aria-hidden="true"></div>
   <div class="wrap hero__in">
     <div class="hero__copy">
-      <h1 id="hero-h" class="hero__h" data-hero>
-        <span class="line"><span>Technology partner</span></span>
-        <span class="line"><span>untuk bisnis Anda</span></span>
-      </h1>
-      <p class="hero__sub" data-hero>Kami membangun web app, otomasi, dan integrasi sistem untuk bisnis di Indonesia yang belum punya tim IT sendiri. Scope, biaya, dan jadwal tertulis sebelum baris kode pertama.</p>
-      <div class="hero__actions" data-hero>
-        <a class="btn btn--accent btn--lg" href="mailto:halo@fedra.id?subject=Diskusi%20proyek%20dengan%20Fedra">Jadwalkan diskusi <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="btn btn--ghost btn--lg" href="#cara-kerja">Hitung termin proyek</a>
-      </div>
-      <ul class="hero__facts" data-hero>
-        <li><b>SOW tertulis</b><span>di setiap proyek</span></li>
-        <li><b>40/30/30</b><span>termin pembayaran</span></li>
-        <li><b>Atas nama Anda</b><span>domain &amp; hosting</span></li>
-      </ul>
-    </div>
-
-    <div class="hero__visual" aria-label="Contoh antarmuka buatan Fedra: pelacak proyek dan log otomasi" role="img">
-      <svg class="spark hero__spark" aria-hidden="true"><use href="#spark"/></svg>
-      <div class="ui ui--tracker" data-ui data-hero-card>
-        <div class="ui__head">
-          <span class="ui__title">Sistem stok gudang</span>
-          <span class="ui__chip" data-tracker-state>Minggu 6 dari 9</span>
-        </div>
-        <ol class="tracker" data-tracker>
-          <li data-done><span class="tracker__dot"></span><span>Discovery &amp; assessment</span><span class="tracker__meta">Selesai</span></li>
-          <li data-done><span class="tracker__dot"></span><span>Proposal &amp; SOW ditandatangani</span><span class="tracker__meta">DP 40% diterima</span></li>
-          <li data-active><span class="tracker__dot"></span><span>Development</span><span class="tracker__meta"><b data-tracker-pct>62</b>%</span></li>
-          <li><span class="tracker__dot"></span><span>UAT &amp; deployment</span><span class="tracker__meta">Minggu 8</span></li>
-          <li><span class="tracker__dot"></span><span>Serah terima &amp; dokumentasi</span><span class="tracker__meta">Minggu 9</span></li>
-        </ol>
-        <div class="tracker__bar"><i data-tracker-bar style="width:62%"></i></div>
-        <div class="ui__foot">
-          <span>Termin berikutnya</span>
-          <span><b>Rp12.000.000</b> · setelah review milestone</span>
-        </div>
-      </div>
-      <div class="ui ui--log" data-ui data-hero-card>
-        <div class="ui__head">
-          <span class="ui__title">Otomasi harian</span>
-          <span class="ui__chip ui__chip--live"><i></i>Berjalan</span>
-        </div>
-        <ul class="log" data-log>
-          <li><time>17.00</time><span>Rekap penjualan dikirim ke 3 penerima</span></li>
-          <li><time>16.42</time><span>Invoice INV-0418 dibuat dari pesanan</span></li>
-          <li><time>16.30</time><span>Stok 12 SKU disinkronkan ke marketplace</span></li>
-        </ul>
+      <h1 id="hero-h">Berhenti rekap <br>manual tiap sore</h1>
+      <p class="lead">Fedra membuat web app, aplikasi, dan otomasi untuk bisnis yang belum punya tim IT. Biaya, jadwal, dan hasilnya tertulis sebelum kerja dimulai.</p>
+      <div class="hero__actions">
+        <a class="btn btn--white" href="#kontak">Ceritakan masalah Anda</a>
+        <a class="link" href="#layanan">Lihat kisaran harga</a>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- Problems mapped to services -->
-<section class="sec" id="layanan" aria-labelledby="features-h">
-  <div class="wrap">
-    <div class="sec__head">
-      <h2 id="features-h" class="sec__h" data-reveal>Masalah yang kami bereskan</h2>
-      <p class="sec__lead" data-reveal>Kami mulai dari pekerjaan yang paling menyita waktu tim Anda, lalu memilih solusi yang sebanding dengan masalahnya.</p>
-    </div>
-    <div class="features">
-
-      <article class="cell" data-reveal>
-        <div class="cell__text">
-          <span class="cell__svc">Business automation</span>
-          <h3>Rekap manual tiap sore</h3>
-          <p>Input data, rekap penjualan, dan follow-up yang diketik ulang setiap hari kami ubah menjadi alur otomatis.</p>
-        </div>
-        <div class="frag" data-ui aria-hidden="true">
-          <div class="flow">
-            <div class="flow__step"><b>Pesanan masuk</b><span>WhatsApp, form, marketplace</span></div>
-            <div class="flow__step"><b>Data dirapikan</b><span>Nama, SKU, jumlah, alamat</span></div>
-            <div class="flow__step"><b>Invoice &amp; rekap</b><span>Terkirim 17.00 setiap hari</span></div>
-          </div>
-        </div>
-      </article>
-
-      <article class="cell" data-reveal>
-        <div class="cell__text">
-          <span class="cell__svc">System integration</span>
-          <h3>Data tersebar di lima aplikasi</h3>
-          <p>Kasir, marketplace, dan software akuntansi kami hubungkan lewat API, supaya satu perubahan tercatat di semua tempat.</p>
-        </div>
-        <div class="frag frag--sync" data-ui aria-hidden="true">
-          <table class="sync">
-            <tr><td>Kasir toko</td><td><span class="st" data-sync>Tersinkron</span></td></tr>
-            <tr><td>Marketplace</td><td><span class="st" data-sync>Tersinkron</span></td></tr>
-            <tr><td>Akuntansi</td><td><span class="st" data-sync>Tersinkron</span></td></tr>
+    <figure class="hero__nota">
+        <div class="nota nota--tangan" data-ui>
+          <div class="nota__top"><p>Nota No. 0419</p><p><span>Tuan/Toko</span> <b><span class="ink" style="--n:0">Berkah, Depok</span></b></p></div>
+          <table>
+            <thead><tr><th scope="col">Banyak</th><th scope="col">Nama barang</th><th scope="col">Harga</th><th scope="col">Jumlah</th></tr></thead>
+            <tbody>
+              <tr><td><span class="ink" style="--n:1">12</span></td><td><span class="ink" style="--n:2">Kopi literan</span></td><td><span class="ink" style="--n:3">65.000</span></td><td><span class="ink" style="--n:3.6">780.000</span></td></tr>
+              <tr><td><span class="ink" style="--n:4.2">6</span></td><td><span class="ink" style="--n:4.6">Kopi gula aren</span></td><td><span class="ink" style="--n:5.4">70.000</span></td><td><span class="ink" style="--n:6">420.000</span></td></tr>
+              <tr aria-hidden="true"><td></td><td></td><td></td><td></td></tr><tr aria-hidden="true"><td></td><td></td><td></td><td></td></tr><tr aria-hidden="true"><td></td><td></td><td></td><td></td></tr>
+            </tbody>
+            <tfoot><tr><td colspan="2">Jumlah Rp</td><td colspan="2"><span class="ink" style="--n:7"><s>1.100.000</s></span> <span class="ink" style="--n:9">1.200.000</span></td></tr></tfoot>
           </table>
         </div>
-      </article>
-
-      <article class="cell" data-reveal>
-        <div class="cell__text">
-          <span class="cell__svc">Web app &amp; dashboard</span>
-          <h3>Laporan baru ada minggu depan</h3>
-          <p>Dashboard yang membaca data langsung dari sistem Anda, jadi keputusan hari ini memakai angka hari ini.</p>
-        </div>
-        <div class="frag" data-ui aria-hidden="true">
-          <div class="kpi"><span>Penjualan minggu ini</span><b>Rp84,2 jt</b></div>
-          <div class="bars">
-            <i style="--h:.42"></i><i style="--h:.58"></i><i style="--h:.5"></i><i style="--h:.71"></i><i style="--h:.64"></i><i style="--h:.88"></i><i style="--h:.77"></i>
-          </div>
-        </div>
-      </article>
-
-      <article class="cell" data-reveal>
-        <div class="cell__text">
-          <span class="cell__svc">AI &amp; intelligent systems</span>
-          <h3>Ingin memakai AI, belum tahu mulai dari mana</h3>
-          <p>Asisten yang menjawab dari dokumen internal Anda dan menyebut sumbernya, dimulai dari satu pekerjaan yang hasilnya terukur.</p>
-        </div>
-        <div class="frag frag--chat" data-ui aria-hidden="true">
-          <div class="chat__q">Berapa lama retur barang rusak diproses?</div>
-          <div class="chat__a"><span data-type="Maksimal 3 hari kerja sejak foto barang diterima gudang.">Maksimal 3 hari kerja sejak foto barang diterima gudang.</span><small>Sumber: SOP Gudang v3, hal. 4</small></div>
-        </div>
-      </article>
-
-      <article class="cell" data-reveal>
-        <div class="cell__text">
-          <span class="cell__svc">Maintenance</span>
-          <h3>Aplikasi lama yang tidak berani disentuh</h3>
-          <p>Bug menumpuk dan dependency usang kami rapikan, lalu kami rawat dengan kuota jam yang jelas setiap bulan.</p>
-        </div>
-        <div class="frag" data-ui aria-hidden="true">
-          <dl class="health">
-            <div><dt>Dependency diperbarui</dt><dd data-count="14">14</dd></div>
-            <div><dt>Bug ditutup</dt><dd data-count="6">6</dd></div>
-            <div><dt>Jam terpakai</dt><dd><span data-count="5">5</span> dari 8</dd></div>
-          </dl>
-        </div>
-      </article>
-
-      <article class="cell" data-reveal>
-        <div class="cell__text">
-          <span class="cell__svc">Mobile app</span>
-          <h3>Tim lapangan masih lapor lewat chat</h3>
-          <p>Aplikasi Android dan iOS untuk jadwal kunjungan, foto bukti, dan laporan yang langsung masuk ke sistem kantor.</p>
-        </div>
-        <div class="frag" data-ui aria-hidden="true">
-          <ul class="visits">
-            <li><b>Toko Sinar Jaya</b><span>09.30 · Cek stok display</span></li>
-            <li class="is-done"><b>CV Mitra Tani</b><span>11.00 · Selesai, foto terunggah</span></li>
-            <li><b>UD Berkah</b><span>13.15 · Tagihan jatuh tempo</span></li>
-          </ul>
-        </div>
-      </article>
-    </div>
-    <p class="note" data-reveal>Antarmuka di halaman ini adalah contoh buatan Fedra untuk menunjukkan jenis pekerjaannya, bukan proyek klien.</p>
+      <figcaption>Contoh nota yang masih harus diketik ulang sebelum toko tutup.</figcaption>
+    </figure>
   </div>
 </section>
 
-<!-- How it works + termin calculator -->
-<section class="sec" id="cara-kerja" aria-labelledby="stages-h">
+<!-- Problems and prices -->
+<section class="sec" id="layanan" aria-labelledby="list-h">
   <div class="wrap">
-    <div class="sec__head">
-      <h2 id="stages-h" class="sec__h" data-reveal>Dari diskusi ke serah terima</h2>
-      <p class="sec__lead" data-reveal>Pilih jenis proyek dan geser nilainya. Lebar tiap tahap mengikuti durasinya, dan termin pembayaran ikut berubah.</p>
+    <h2 id="list-h">Masalah yang kami bereskan</h2>
+    <p class="lead">Pilih yang paling mirip dengan keadaan Anda. Harganya masih kisaran, angka pastinya Anda terima tertulis.</p>
+    <div class="rows">
+      <details name="masalah" open>
+        <summary><h3>Rekap manual tiap sore</h3><span>Rp10–40 juta</span><i aria-hidden="true"></i></summary>
+        <dl><div><dt>Yang kami buat</dt><dd>Otomasi yang mengumpulkan pesanan dan penjualan, lalu mengirim rekap dan invoice.</dd></div><div><dt>Dianggap selesai kalau</dt><dd>Rekap harian terkirim otomatis dan angkanya cocok dengan catatan kasir.</dd></div><div><dt>Lama pengerjaan</dt><dd>2–6 minggu</dd></div></dl>
+      </details>
+      <details name="masalah">
+        <summary><h3>Data tersebar di lima aplikasi</h3><span>Rp10–35 juta</span><i aria-hidden="true"></i></summary>
+        <dl><div><dt>Yang kami buat</dt><dd>Kasir, marketplace, dan akuntansi yang saling terhubung, jadi data cukup diisi sekali.</dd></div><div><dt>Dianggap selesai kalau</dt><dd>Stok yang diubah di kasir ikut berubah di marketplace dan akuntansi.</dd></div><div><dt>Lama pengerjaan</dt><dd>2–6 minggu</dd></div></dl>
+      </details>
+      <details name="masalah">
+        <summary><h3>Laporan baru ada minggu depan</h3><span>Rp25–80 juta</span><i aria-hidden="true"></i></summary>
+        <dl><div><dt>Yang kami buat</dt><dd>Web app dengan dashboard yang membaca data langsung dari sistem Anda.</dd></div><div><dt>Dianggap selesai kalau</dt><dd>Penjualan hari ini bisa dibaca hari ini, tanpa menunggu rekap.</dd></div><div><dt>Lama pengerjaan</dt><dd>6–12 minggu</dd></div></dl>
+      </details>
+      <details name="masalah">
+        <summary><h3>Tim lapangan lapor lewat chat</h3><span>Rp40–150 juta</span><i aria-hidden="true"></i></summary>
+        <dl><div><dt>Yang kami buat</dt><dd>Aplikasi Android dan iOS untuk jadwal kunjungan, foto bukti, dan laporan.</dd></div><div><dt>Dianggap selesai kalau</dt><dd>Foto kunjungan dan laporan masuk ke sistem kantor dari HP tim lapangan.</dd></div><div><dt>Lama pengerjaan</dt><dd>8–16 minggu</dd></div></dl>
+      </details>
+      <details name="masalah">
+        <summary><h3>Pertanyaan yang sama terus masuk</h3><span>Rp20–60 juta</span><i aria-hidden="true"></i></summary>
+        <dl><div><dt>Yang kami buat</dt><dd>Asisten AI yang menjawab dari dokumen Anda dan menyebut sumbernya.</dd></div><div><dt>Dianggap selesai kalau</dt><dd>Jawaban asisten cocok dengan dokumen Anda dan mencantumkan sumbernya.</dd></div><div><dt>Lama pengerjaan</dt><dd>3–8 minggu</dd></div></dl>
+      </details>
+      <details name="masalah">
+        <summary><h3>Belum punya website yang layak</h3><span>Rp5–15 juta</span><i aria-hidden="true"></i></summary>
+        <dl><div><dt>Yang kami buat</dt><dd>Company profile, landing page, atau situs yang isinya bisa Anda ubah sendiri.</dd></div><div><dt>Dianggap selesai kalau</dt><dd>Situs tayang di domain Anda dan isinya bisa diubah tim sendiri.</dd></div><div><dt>Lama pengerjaan</dt><dd>2–4 minggu</dd></div></dl>
+      </details>
+      <details name="masalah">
+        <summary><h3>Belum tahu mulai dari mana</h3><span>Rp3–10 juta</span><i aria-hidden="true"></i></summary>
+        <dl><div><dt>Yang kami buat</dt><dd>Pemeriksaan sistem dan rencana kerja yang bisa dipakai dengan vendor mana pun.</dd></div><div><dt>Dianggap selesai kalau</dt><dd>Anda menerima laporan kondisi sistem dan urutan perbaikan yang kami sarankan.</dd></div><div><dt>Lama pengerjaan</dt><dd>1–2 minggu</dd></div></dl>
+      </details>
     </div>
+    <p class="after">Kalau spreadsheet yang rapi sudah cukup, itu yang kami sarankan.</p>
+  </div>
+</section>
 
-    <div class="planner" data-reveal>
-      <form class="calc" data-calc onsubmit="return false" aria-label="Estimasi jadwal dan termin">
-        <fieldset class="calc__svc">
-          <legend>Jenis proyek</legend>
-          <label><input type="radio" name="svc" value="website"><span>Website</span></label>
-          <label><input type="radio" name="svc" value="webapp" checked><span>Web app</span></label>
-          <label><input type="radio" name="svc" value="mobile"><span>Mobile app</span></label>
-          <label><input type="radio" name="svc" value="automation"><span>Otomasi</span></label>
-          <label><input type="radio" name="svc" value="ai"><span>AI</span></label>
-          <label><input type="radio" name="svc" value="integration"><span>Integrasi</span></label>
-        </fieldset>
-        <div class="calc__value">
-          <label for="calc-range">Nilai proyek</label>
-          <output id="calc-out" for="calc-range" data-calc-value>Rp40.000.000</output>
-          <input id="calc-range" type="range" min="25" max="80" step="1" value="40" data-calc-range aria-describedby="calc-range-hint">
-          <span id="calc-range-hint" class="calc__hint" data-calc-hint>Kisaran web app: Rp25–80 juta</span>
+<!-- The same nota, filled from a chat -->
+<section class="sec sec--pale" id="contoh" aria-labelledby="demo-h">
+  <div class="wrap demo" data-demo>
+    <div class="demo__text">
+      <h2 id="demo-h">Nota terisi dari chat</h2>
+      <p class="lead">Pesanan dibaca dari chat, notanya terisi, dan rekap sore ikut bertambah. Admin tinggal memeriksa.</p>
+      <button class="btn btn--blue" type="button" data-replay>Putar ulang</button>
+      <p class="demo__note">Ilustrasi buatan kami, bukan proyek klien.</p>
+    </div>
+    <div class="demo__stage">
+      <div class="chat" data-ui>
+        <p>Siang kak, <mark data-k="who">Berkah Depok</mark> mau pesan lagi</p>
+        <p><mark data-k="a">kopi literan 12</mark>, yang <mark data-k="b">gula aren 6</mark> ya</p>
+        <p class="me" data-k="sent">Bisa kak, totalnya Rp1.200.000. Ini notanya</p>
+      </div>
+        <div class="nota" data-ui>
+          <div class="nota__top"><p>Nota No. 0419</p><p><span>Tuan/Toko</span> <b data-k="who">Berkah, Depok</b></p></div>
+          <table>
+            <thead><tr><th scope="col">Banyak</th><th scope="col">Nama barang</th><th scope="col">Harga</th><th scope="col">Jumlah</th></tr></thead>
+            <tbody>
+              <tr data-k="a"><td>12</td><td>Kopi literan</td><td>65.000</td><td>780.000</td></tr>
+              <tr data-k="b"><td>6</td><td>Kopi gula aren</td><td>70.000</td><td>420.000</td></tr>
+              <tr aria-hidden="true"><td></td><td></td><td></td><td></td></tr>
+            </tbody>
+            <tfoot><tr><td colspan="2">Jumlah Rp</td><td colspan="2" data-k="sum">1.200.000</td></tr></tfoot>
+          </table>
         </div>
-      </form>
-
-      <div class="stagebar" data-ui data-stagebar>
-        <div class="seg seg--1" style="--g:1"><span class="seg__dur" data-dur="0">±1 minggu</span><span class="seg__name">Discovery</span></div>
-        <div class="seg seg--2" style="--g:1"><span class="seg__dur" data-dur="1">±1 minggu</span><span class="seg__name">Proposal &amp; SOW</span></div>
-        <div class="seg seg--3" style="--g:5.5"><span class="seg__dur" data-dur="2">±6 minggu</span><span class="seg__name">Development</span></div>
-        <div class="seg seg--4" style="--g:1.5"><span class="seg__dur" data-dur="3">±2 minggu</span><span class="seg__name">UAT &amp; deploy</span></div>
-        <div class="seg seg--5" style="--g:.5"><span class="seg__dur" data-dur="4">±3 hari</span><span class="seg__name">Serah terima</span></div>
-      </div>
-
-      <div class="termin" aria-live="polite">
-        <div class="termin__item"><span class="termin__pct">40% · saat kontrak dan scope disetujui</span><b data-termin-0>Rp16.000.000</b></div>
-        <div class="termin__item"><span class="termin__pct">30% · saat milestone utama Anda tinjau</span><b data-termin-1>Rp12.000.000</b></div>
-        <div class="termin__item"><span class="termin__pct">30% · sebelum serah terima final</span><b data-termin-2>Rp12.000.000</b></div>
-      </div>
     </div>
+  </div>
+</section>
 
-    <ol class="steps">
-      <li data-reveal><h3>Discovery</h3><p>Tujuan bisnis, pengguna, proses saat ini, anggaran, dan batasannya.</p></li>
-      <li data-reveal><h3>Proposal &amp; SOW</h3><p>Scope, deliverable, jadwal, biaya, termin, dan kriteria penerimaan, tertulis.</p></li>
-      <li data-reveal><h3>Development</h3><p>Bertahap, dengan code review dan pengujian. Anda melihat kemajuan setiap minggu.</p></li>
-      <li data-reveal><h3>UAT &amp; deployment</h3><p>Anda menguji dan menyetujui sebelum sistem dipakai tim.</p></li>
-      <li data-reveal><h3>Serah terima</h3><p>Dokumentasi, akses, panduan, dan catatan teknis diserahkan.</p></li>
+<!-- Payments: block widths are the shares -->
+<section class="sec" id="cara-kerja" aria-labelledby="steps-h">
+  <div class="wrap">
+    <h2 id="steps-h">Anda bayar sesuai kemajuan</h2>
+    <ol class="pay" data-steps>
+      <li>
+        <p class="pay__n"><b>40%</b> saat disepakati</p>
+        <h3>Bahas masalahnya</h3><p>Siapa yang mengerjakan sekarang, berapa lama, dan di mana macetnya.</p>
+        <h3>Sepakati tertulis</h3><p>Isi pekerjaan, jadwal, biaya, dan syarat dianggap selesai.</p>
+      </li>
+      <li>
+        <p class="pay__n"><b>30%</b> setelah hasil utama Anda tinjau</p>
+        <h3>Kami kerjakan</h3><p>Anda melihat kemajuannya setiap minggu dan bisa memberi masukan di tengah jalan.</p>
+      </li>
+      <li>
+        <p class="pay__n"><b>30%</b> sebelum serah terima</p>
+        <h3>Tim Anda mencoba</h3><p>Sistem baru dipakai setelah Anda menguji dan menyetujuinya.</p>
+        <h3>Serah terima</h3><p>Akses, panduan, dan catatan teknis kami serahkan.</p>
+      </li>
     </ol>
-    <p class="note" data-reveal>Estimasi dari kisaran harga indikatif. Angka final ditetapkan setelah discovery.</p>
   </div>
 </section>
 
-<!-- Services price list -->
-<section class="sec" id="harga" aria-labelledby="price-h">
-  <div class="wrap">
-    <div class="sec__head">
-      <h2 id="price-h" class="sec__h" data-reveal>Layanan dan kisaran harga</h2>
-      <p class="sec__lead" data-reveal>Harga indikatif per proyek. Angka pastinya kami tetapkan setelah discovery, saat masalah dan batasannya sudah jelas.</p>
+<!-- Monthly care -->
+<section class="sec sec--navy" id="perawatan" aria-labelledby="care-h">
+  <div class="wrap care">
+    <div>
+      <h2 id="care-h">Setelah jadi, tetap dirawat</h2>
+      <p class="lead">Paket bulanan ini opsional. Pekerjaan di luar kuota jam disepakati dulu.</p>
     </div>
-    <ul class="pricelist">
-      <li data-reveal><div><h3>Website</h3><p>Company profile, landing page, atau situs dengan CMS.</p></div><span class="pl__dur">2–4 minggu</span><b class="pl__price">Rp5–15 jt</b></li>
-      <li data-reveal><div><h3>Web app</h3><p>Dashboard, portal pelanggan, atau sistem internal.</p></div><span class="pl__dur">6–12 minggu</span><b class="pl__price">Rp25–80 jt</b></li>
-      <li data-reveal><div><h3>Aplikasi mobile</h3><p>Android dan iOS dari satu basis kode.</p></div><span class="pl__dur">8–16 minggu</span><b class="pl__price">Rp40–150 jt</b></li>
-      <li data-reveal><div><h3>Otomasi bisnis</h3><p>Alur kerja otomatis, pengolahan data, CRM sederhana.</p></div><span class="pl__dur">2–6 minggu</span><b class="pl__price">Rp10–40 jt</b></li>
-      <li data-reveal><div><h3>AI untuk operasional</h3><p>Chatbot, pencarian dokumen internal, otomasi berbantuan AI.</p></div><span class="pl__dur">3–8 minggu</span><b class="pl__price">Rp20–60 jt</b></li>
-      <li data-reveal><div><h3>Integrasi sistem</h3><p>Integrasi API dan sinkronisasi data antar-aplikasi.</p></div><span class="pl__dur">2–6 minggu</span><b class="pl__price">Rp10–35 jt</b></li>
-      <li data-reveal><div><h3>Technology advisory</h3><p>Assessment sistem, rekomendasi, dan roadmap.</p></div><span class="pl__dur">1–2 minggu</span><b class="pl__price">Rp3–10 jt</b></li>
-    </ul>
-  </div>
-</section>
-
-<!-- Retainer packages -->
-<section class="sec" aria-labelledby="plans-h">
-  <div class="wrap">
-    <div class="sec__head">
-      <h2 id="plans-h" class="sec__h" data-reveal>Dukungan setelah serah terima</h2>
-      <p class="sec__lead" data-reveal>Paket bulanan dengan kuota jam yang jelas. Tidak ada paket unlimited support.</p>
-    </div>
-    <div class="plans">
-      <article class="plan" data-reveal>
-        <h3>Website Care</h3>
-        <p class="plan__price">Rp0,75–1,5 jt<span>/bulan</span></p>
-        <p class="plan__for">Untuk company profile dan landing page.</p>
-        <ul><li>2 jam bantuan konten</li><li>Update teknis dan cek bulanan</li><li>Backup rutin</li></ul>
-        <a class="btn btn--ghost" href="mailto:halo@fedra.id?subject=Tanya%20paket%20Website%20Care">Tanya paket ini</a>
-      </article>
-      <article class="plan plan--pick" data-reveal>
-        <h3>Application Care</h3>
-        <p class="plan__price">Rp2,5–5 jt<span>/bulan</span></p>
-        <p class="plan__for">Untuk web app yang dipakai setiap hari.</p>
-        <ul><li>Maksimal 8 jam perbaikan bug</li><li>Update dependency</li><li>Laporan kondisi bulanan</li></ul>
-        <a class="btn btn--paper" href="mailto:halo@fedra.id?subject=Tanya%20paket%20Application%20Care">Tanya paket ini</a>
-      </article>
-      <article class="plan" data-reveal>
-        <h3>Technical Support</h3>
-        <p class="plan__price">Rp3,5 jt<span>/bulan</span></p>
-        <p class="plan__for">Untuk tim yang butuh tempat bertanya soal teknis.</p>
-        <ul><li>10 jam dukungan dan konsultasi</li><li>Respons dalam 1 hari kerja</li></ul>
-        <a class="btn btn--ghost" href="mailto:halo@fedra.id?subject=Tanya%20paket%20Technical%20Support">Tanya paket ini</a>
-      </article>
-      <article class="plan" data-reveal>
-        <h3>Continuous Dev</h3>
-        <p class="plan__price">Rp10–20 jt<span>/bulan</span></p>
-        <p class="plan__for">Untuk produk yang terus menambah fitur.</p>
-        <ul><li>40–80 jam pengembangan</li><li>Fitur baru sesuai roadmap</li></ul>
-        <a class="btn btn--ghost" href="mailto:halo@fedra.id?subject=Tanya%20paket%20Continuous%20Development">Tanya paket ini</a>
-      </article>
-    </div>
-    <p class="note" data-reveal>Harga indikatif. Setiap kontrak menyebut jumlah jam, kanal dan jam dukungan, waktu respons, pengecualian, dan tarif untuk pekerjaan di luar kuota.</p>
-  </div>
-</section>
-
-<!-- Commitments -->
-<section class="sec" aria-labelledby="proof-h">
-  <div class="wrap proof">
-    <div class="proof__head">
-      <h2 id="proof-h" class="sec__h" data-reveal>Tertulis sebelum kerja dimulai</h2>
-      <p class="sec__lead" data-reveal>Yang biasanya baru ketahuan di tengah proyek, kami tulis di awal.</p>
-    </div>
-    <dl class="proof__list">
-      <div data-reveal><dt>SOW tertulis</dt><dd>Scope, deliverable, jadwal, biaya, dan kriteria penerimaan disepakati di atas kertas.</dd></div>
-      <div data-reveal><dt>Change request</dt><dd>Perubahan di tengah jalan dicatat beserta dampaknya ke biaya dan jadwal, sebelum dikerjakan.</dd></div>
-      <div data-reveal><dt>Atas nama Anda</dt><dd>Domain, hosting, dan akun cloud didaftarkan dan dibayar langsung oleh Anda.</dd></div>
-      <div data-reveal><dt>Serah terima lengkap</dt><dd>Dokumentasi, akses, panduan, dan catatan teknis diserahkan di akhir proyek.</dd></div>
-      <div data-reveal><dt>Tanpa janji 24/7</dt><dd>Kami belum menawarkan dukungan 24 jam. Waktu respons yang tertulis di kontrak adalah yang kami pegang.</dd></div>
-      <div data-reveal><dt>Solusi sebanding</dt><dd>Kalau spreadsheet yang rapi sudah cukup, itu yang kami sarankan.</dd></div>
+    <dl>
+      <div><dt>Website Care</dt><dd class="care__price">Rp0,75–1,5 juta per bulan</dd><dd>Untuk company profile dan landing page. 2 jam bantuan konten, pembaruan teknis, dan backup rutin.</dd></div>
+      <div><dt>Application Care</dt><dd class="care__price">Rp2,5–5 juta per bulan</dd><dd>Untuk web app yang dipakai setiap hari. Sampai 8 jam perbaikan bug, pembaruan sistem, dan laporan bulanan.</dd></div>
+      <div><dt>Technical Support</dt><dd class="care__price">Rp3,5 juta per bulan</dd><dd>Untuk tim yang butuh tempat bertanya. 10 jam konsultasi, dibalas dalam 1 hari kerja.</dd></div>
+      <div><dt>Continuous Development</dt><dd class="care__price">Rp10–20 juta per bulan</dd><dd>Untuk produk yang terus bertambah fiturnya. 40–80 jam pengembangan.</dd></div>
     </dl>
   </div>
 </section>
 
-<!-- FAQ -->
+<!-- FAQ: short answers stay open, the AI answer gets the room -->
 <section class="sec" id="faq" aria-labelledby="faq-h">
-  <div class="wrap faq">
-    <h2 id="faq-h" class="sec__h faq__h" data-reveal>Yang sering ditanyakan</h2>
-    <div class="faq__list">
-      <details name="faq" data-reveal open>
-        <summary>Fedra memakai AI? Apa hasilnya jadi asal-asalan?<i aria-hidden="true"></i></summary>
-        <div class="faq__a">
-          <p>Ya, kami memakai AI sebagai alat kerja, sama seperti editor kode dan Figma. AI mempercepat bagian yang berulang: menyusun draf, menulis kode dasar, dan mencoba beberapa arah desain dalam hitungan jam. Keputusan desain, arsitektur, dan review tetap dipegang tim kami, dan setiap hasil kami periksa sebelum sampai ke Anda. Situs yang sedang Anda baca dikerjakan dengan cara yang sama.</p>
-          <p>Yang kami jamin: desain sesuai brief dan arah yang Anda setujui, tanpa proses yang berbelit. Kalau ada yang kurang pas, revisi bisa dibicarakan selama tidak mengubah total desain awal yang sudah disepakati. Perubahan arah yang menyeluruh kami catat sebagai change request, dengan biaya dan jadwal yang Anda setujui dulu.</p>
-        </div>
-      </details>
-      <details name="faq" data-reveal>
-        <summary>Berapa biaya membuat aplikasi?<i aria-hidden="true"></i></summary>
-        <div class="faq__a"><p>Website mulai sekitar Rp5 juta. Web app umumnya Rp25–80 juta, aplikasi mobile Rp40–150 juta. Angka pastinya kami berikan setelah discovery, saat masalah, pengguna, dan batasannya sudah jelas.</p></div>
-      </details>
-      <details name="faq" data-reveal>
-        <summary>Bagaimana sistem pembayarannya?<i aria-hidden="true"></i></summary>
-        <div class="faq__a"><p>Tiga termin: 40% saat kontrak dan scope disetujui, 30% saat milestone utama selesai dan sudah Anda tinjau, 30% sebelum serah terima final.</p></div>
-      </details>
-      <details name="faq" data-reveal>
-        <summary>Bagaimana kalau kebutuhan berubah di tengah proyek?<i aria-hidden="true"></i></summary>
-        <div class="faq__a"><p>Wajar, dan sering terjadi. Setiap perubahan kami catat sebagai change request dengan dampaknya ke biaya dan jadwal. Pekerjaan baru dimulai setelah Anda setuju.</p></div>
-      </details>
-      <details name="faq" data-reveal>
-        <summary>Siapa pemilik domain, hosting, dan akun cloud?<i aria-hidden="true"></i></summary>
-        <div class="faq__a"><p>Anda. Domain, hosting, cloud, dan langganan pihak ketiga didaftarkan atas nama Anda dan dibayar langsung oleh Anda. Saat serah terima, semua akses dan dokumentasinya ikut diserahkan.</p></div>
-      </details>
-      <details name="faq" data-reveal>
-        <summary>Apakah ada dukungan 24 jam?<i aria-hidden="true"></i></summary>
-        <div class="faq__a"><p>Belum. Kami lebih memilih menjanjikan waktu respons yang bisa kami tepati, misalnya 1 hari kerja di paket Technical Support.</p></div>
-      </details>
-      <details name="faq" data-reveal>
-        <summary>Kami belum tahu butuh apa. Mulai dari mana?<i aria-hidden="true"></i></summary>
-        <div class="faq__a"><p>Ceritakan proses yang paling menyita waktu tim Anda. Kalau sistemnya sudah kompleks, Technology Advisory selama 1–2 minggu menghasilkan assessment, rekomendasi, dan roadmap yang bisa Anda pakai dengan vendor mana pun.</p></div>
-      </details>
-      <details name="faq" data-reveal>
-        <summary>Apakah kami harus memakai AI?<i aria-hidden="true"></i></summary>
-        <div class="faq__a"><p>Tidak. Kalau masalahnya selesai dengan formulir dan spreadsheet yang rapi, itu yang kami sarankan. AI kami pakai untuk pekerjaan yang memang membutuhkannya, seperti membaca dokumen atau menjawab pertanyaan yang sama berulang kali.</p></div>
-      </details>
-      <details name="faq" data-reveal>
-        <summary>Siapa yang mengerjakan proyek kami?<i aria-hidden="true"></i></summary>
-        <div class="faq__a"><p>Technical lead dan engineer Fedra mengerjakan analisis, arsitektur, dan kode. Untuk UI/UX, mobile, atau AI yang butuh keahlian khusus, kami melibatkan spesialis sesuai kebutuhan proyek.</p></div>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="sec" id="kontak" aria-labelledby="cta-h">
   <div class="wrap">
-    <div class="cta" data-reveal>
-      <svg class="spark cta__spark" aria-hidden="true"><use href="#spark"/></svg>
-      <div class="cta__text">
-        <h2 id="cta-h">Mulai dari satu email</h2>
-        <p>Ceritakan proses yang paling menyita waktu tim Anda: apa yang dikerjakan, siapa yang mengerjakan, dan di mana macetnya. Kami balas dengan pertanyaan lanjutan dan usulan waktu diskusi.</p>
-        <a class="btn btn--paper btn--lg" href="mailto:halo@fedra.id?subject=Proses%20yang%20ingin%20kami%20rapikan&body=Proses%20yang%20paling%20menyita%20waktu%3A%0A%0ASiapa%20yang%20mengerjakan%3A%0A%0ADi%20mana%20macetnya%3A%0A">Kirim email ke Fedra <span class="arrow" aria-hidden="true">→</span></a>
-      </div>
-      <div class="mail" data-ui aria-hidden="true">
-        <div class="mail__row"><span>Kepada</span><b>halo@fedra.id</b></div>
-        <div class="mail__row"><span>Subjek</span><b>Proses yang ingin kami rapikan</b></div>
-        <div class="mail__body" data-mail>
-          <p><b>Prosesnya:</b> <span data-mail-line="Rekap pesanan dari WhatsApp ke spreadsheet, tiap sore.">Rekap pesanan dari WhatsApp ke spreadsheet, tiap sore.</span></p>
-          <p><b>Yang mengerjakan:</b> <span data-mail-line="2 admin, sekitar 3 jam per hari.">2 admin, sekitar 3 jam per hari.</span></p>
-          <p><b>Macetnya:</b> <span data-mail-line="Invoice sering telat dan stok tidak cocok.">Invoice sering telat dan stok tidak cocok.</span></p>
-        </div>
-      </div>
+    <h2 id="faq-h">Yang sering ditanyakan</h2>
+    <div class="ai">
+      <h3>Fedra memakai AI untuk mengerjakan proyek?</h3>
+      <p>Ya, sebagai alat kerja. AI membantu kami menyusun draf, menulis kode dasar, dan mencoba beberapa arah desain lebih cepat. Tim kami yang menentukan desain dan cara sistemnya dibangun, lalu memeriksa hasilnya sebelum sampai ke Anda. Situs ini juga dikerjakan begitu.</p>
+      <p>Silakan nilai dari hasilnya. Kami jamin desainnya mengikuti arah yang Anda setujui, tanpa proses yang lama dan ribet. Kalau ada yang kurang, revisi bisa dibicarakan selama tidak mengganti seluruh desain awal yang sudah disepakati.</p>
+    </div>
+    <div class="qa">
+      <div><h3>Kalau kebutuhan berubah di tengah jalan?</h3><p>Itu wajar. Kami tulis dulu perubahannya beserta dampaknya ke biaya dan jadwal, lalu mulai mengerjakan setelah Anda setuju.</p></div>
+      <div><h3>Domain dan hosting atas nama siapa?</h3><p>Atas nama Anda. Domain, hosting, dan langganan pihak ketiga Anda bayar langsung, dan semua aksesnya Anda pegang.</p></div>
+      <div><h3>Apakah ada dukungan 24 jam?</h3><p>Belum ada. Kami hanya menjanjikan waktu balas yang bisa kami tepati, misalnya 1 hari kerja di paket Technical Support.</p></div>
+      <div><h3>Siapa yang mengerjakan proyek kami?</h3><p>Tim teknis Fedra memegang analisis, rancangan sistem, dan kodenya. Kalau butuh keahlian khusus seperti desain atau aplikasi mobile, kami melibatkan spesialis.</p></div>
     </div>
   </div>
 </section>
 
 </main>
 
-<footer class="foot">
+<footer class="end" id="kontak">
   <div class="wrap">
-    <div class="foot__top">
-      <div class="foot__brand">
-        <a href="#top" class="foot__logo" aria-label="Fedra, ke atas halaman"><img src="assets/fedra-wordmark.png" alt="" width="1792" height="262"><svg class="spark" aria-hidden="true"><use href="#spark"/></svg></a>
-        <p>Technology partner untuk bisnis di Indonesia.</p>
-      </div>
-      <nav aria-label="Layanan">
-        <h2>Layanan</h2>
-        <a href="#harga">Website &amp; web app</a>
-        <a href="#harga">Aplikasi mobile</a>
-        <a href="#harga">Otomasi &amp; integrasi</a>
-        <a href="#harga">AI &amp; advisory</a>
-      </nav>
-      <nav aria-label="Halaman">
-        <h2>Halaman</h2>
-        <a href="#layanan">Masalah yang kami bereskan</a>
-        <a href="#cara-kerja">Cara kerja &amp; termin</a>
-        <a href="#faq">FAQ</a>
-      </nav>
+    <div class="end__cta">
+      <h2>Mulai dari satu masalah</h2>
       <div>
-        <h2>Kontak</h2>
-        <a href="mailto:halo@fedra.id">halo@fedra.id</a>
+        <p class="lead">Ceritakan pekerjaan yang paling menyita waktu tim Anda: siapa yang mengerjakan dan di mana macetnya. Kami balas dengan pertanyaan lanjutan dan usulan waktu bicara.</p>
+        <a class="btn btn--blue" href="mailto:halo@fedra.id?subject=Masalah%20yang%20ingin%20kami%20bereskan&body=Pekerjaan%20yang%20paling%20menyita%20waktu%3A%0A%0ASiapa%20yang%20mengerjakan%3A%0A%0ADi%20mana%20macetnya%3A%0A">Kirim email</a>
       </div>
     </div>
-    <div class="foot__mark" aria-hidden="true">
-      <img src="assets/fedra-wordmark.png" alt="" width="1792" height="262" data-foot-word>
-    </div>
-    <div class="foot__last">
-      <span>© 2026 Fedra</span>
-      <a href="#top">Kembali ke atas ↑</a>
+    <div class="end__foot">
+      <a class="logo" href="#top" aria-label="Fedra, ke atas halaman"><span class="logo__word"></span><svg class="logo__spark" aria-hidden="true"><use href="#spark"/></svg></a>
+      <nav aria-label="Kaki halaman"><a href="#layanan">Layanan dan harga</a><a href="#cara-kerja">Cara kerja</a><a href="#perawatan">Perawatan</a><a href="#faq">Tanya jawab</a></nav>
+      <p>© 2026 Fedra</p>
     </div>
   </div>
 </footer>
 
-<script src="main.js" defer></script>
+<script src="main.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>
