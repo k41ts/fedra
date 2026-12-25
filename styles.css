@@ -4,7 +4,7 @@
 /* ---------- Tokens. Dark is written twice: once for the system, once for the toggle ---------- */
 :root {
   color-scheme: light;
-  --neon-1: #35d6ff; --neon-2: #ff4f8b; --lean: 14px;
+  --neon-1: #35d6ff; --neon-2: #ff4f8b; --lean: 14px; --spill: 14%;
   --bg: #fff; --surface: #f6f6f7; --raised: #fff; --ink: #0c0c0e; --soft: #5f5f68; --line: #e2e2e5; --link: #0052e6;
   --shadow: 0 1px 2px rgb(0 0 0 / .05), 0 30px 80px -30px rgb(0 0 0 / .22);
 
@@ -24,14 +24,14 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --neon-1: #00c8ff; --neon-2: #ff1464;
+    --neon-1: #00c8ff; --neon-2: #ff1464; --spill: 34%;
     --bg: #08080a; --surface: #131316; --raised: #1c1c20; --ink: #f4f4f5; --soft: #a0a0aa; --line: #26262b; --link: #7fb0ff;
     --shadow: 0 1px 2px rgb(0 0 0 / .5), 0 30px 80px -30px #000;
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --neon-1: #00c8ff; --neon-2: #ff1464;
+  --neon-1: #00c8ff; --neon-2: #ff1464; --spill: 34%;
   --bg: #08080a; --surface: #131316; --raised: #1c1c20; --ink: #f4f4f5; --soft: #a0a0aa; --line: #26262b; --link: #7fb0ff;
   --shadow: 0 1px 2px rgb(0 0 0 / .5), 0 30px 80px -30px #000;
 }
@@ -96,22 +96,36 @@ h2 { font-size: var(--head); }
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
 /* ---------- Hero ---------- */
-/* Ambient light through slanted slats (ambient.js), the name at full width, then three promises */
-.hero__top { position: relative; isolation: isolate; margin-top: -72px; padding: calc(72px + clamp(36px, 5vw, 76px)) 0 clamp(56px, 7vw, 104px); overflow: hidden; background: linear-gradient(var(--bg) 20%, var(--blue) 80%, var(--bg)); }
-.haze { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
-.hazy::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--grain); opacity: .1; mix-blend-mode: overlay; }
-.hero__say { width: fit-content; max-width: 100%; }
+/* The name is the only light on the page: lit letters (ambient.js) with outlines rising behind them */
+.lit { position: relative; width: min(100% - 2 * clamp(12px, 2vw, 28px), 1840px); margin-inline: auto; }
+.lit svg { display: block; width: 100%; height: auto; overflow: visible; fill: url(#ink); }
+.lit symbol, #wm { overflow: visible; }
+.ink-a { stop-color: var(--blue); } .ink-b { stop-color: var(--neon-1); } .ink-c { stop-color: var(--neon-2); }
+.lit .lit__spark { fill: var(--ink); }
+.lit__ink { position: relative; }
+.lit__glow { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; -webkit-mask: center / 100% 100% no-repeat; mask: center / 100% 100% no-repeat; }
+.glows .lit__glow { visibility: visible; }
+.lit .lit__echo { position: absolute; inset: 0; fill: none; stroke: var(--blue); stroke-width: 1.4px; }
+.lit__echo use { --o: calc((1 - var(--i) / 11) * (1 - var(--i) / 11) * .95); opacity: var(--o); transform: translate(calc(var(--i) * var(--ex, 16px)), calc(var(--i) * var(--ey, -33px))); animation: rise 1.1s var(--ease) backwards; animation-delay: calc(.15s + var(--i) * 45ms); }
+.lit__echo use:nth-child(4n + 3) { stroke: var(--neon-1); }
+@keyframes rise { from { opacity: 0; transform: none; } }
+.lit .lit__off { position: absolute; inset: 0; opacity: 0; fill: var(--neon-1); }
+.lit .lit__off:last-child { fill: var(--neon-2); }
+
+.hero__top { position: relative; isolation: isolate; margin-top: -72px; padding: calc(72px + clamp(36px, 5vw, 76px)) 0 clamp(48px, 5vw, 72px); overflow: hidden; }
+/* A faint spill of the same light under the letters */
+.hero__top::before { content: ""; position: absolute; inset: 38% 0 0; z-index: -1; background: radial-gradient(56% 42% at 50% 57%, color-mix(in srgb, var(--blue) var(--spill), transparent), transparent); }
+.hero__say { position: relative; z-index: 1; }
 h1 { font-size: clamp(2.375rem, 1.1rem + 4vw, 4.75rem); max-width: 11.8em; }
 .hero .lead { max-width: 29em; margin-top: 22px; color: color-mix(in srgb, var(--ink) 84%, transparent); }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 30px; }
-.hero__name { position: relative; margin-top: clamp(36px, 4.5vw, 64px); }
-.hero__name svg { width: 100%; height: auto; fill: #fff; }
-.hero__name svg + svg { position: absolute; inset: 0; opacity: 0; fill: var(--neon-1); mix-blend-mode: screen; }
-.hero__name svg:last-child { fill: var(--neon-2); }
+.hero__actions .btn--line { background: color-mix(in srgb, var(--ink) 11%, var(--bg)); }
+.hero__actions .btn--line:hover { background: color-mix(in srgb, var(--ink) 18%, var(--bg)); }
+.hero__name { margin-top: clamp(56px, 5.6vw, 108px); }
 /* A short signal glitch: once on load, and again when the pointer reaches the name */
-.zap svg { animation: zap-a .7s steps(1) .5s; }
-.zap svg + svg { animation: zap-b .7s steps(1) .5s; }
-.zap svg:last-child { animation-name: zap-c; }
+.zap .lit__ink { animation: zap-a .7s steps(1) .5s; }
+.zap .lit__off { animation: zap-b .7s steps(1) .5s; }
+.zap .lit__off:last-child { animation-name: zap-c; }
 @keyframes zap-a { 0%, 100% { clip-path: none; transform: none; } 12% { clip-path: inset(0 0 58% 0); transform: translateX(-1.6%); } 26% { clip-path: inset(38% 0 0 0); transform: translateX(1.1%); } 40% { clip-path: none; transform: none; } 62% { clip-path: inset(0 0 24% 0); transform: translateX(.7%); } 74% { clip-path: none; transform: none; } }
 @keyframes zap-b { 0%, 100% { opacity: 0; } 10% { opacity: 1; clip-path: inset(44% 0 20% 0); transform: translateX(-2.4%); } 28% { opacity: 1; clip-path: inset(8% 0 62% 0); transform: translateX(1.8%); } 42% { opacity: 0; } 60% { opacity: 1; clip-path: inset(70% 0 6% 0); transform: translateX(-1.2%); } 76% { opacity: 0; } }
 @keyframes zap-c { 0%, 100% { opacity: 0; } 10% { opacity: 1; clip-path: inset(60% 0 4% 0); transform: translateX(2.2%); } 28% { opacity: 1; clip-path: inset(30% 0 40% 0); transform: translateX(-1.8%); } 42% { opacity: 0; } 60% { opacity: 1; clip-path: inset(16% 0 60% 0); transform: translateX(1.4%); } 76% { opacity: 0; } }
@@ -183,12 +197,12 @@ h1 { font-size: clamp(2.375rem, 1.1rem + 4vw, 4.75rem); max-width: 11.8em; }
 .care dd:last-child { margin-top: 8px; color: var(--soft); max-width: 32em; }
 
 /* ---------- Close ---------- */
-.end { position: relative; isolation: isolate; margin-top: calc(var(--sec) * .5); padding-top: calc(var(--sec) * .9); overflow: hidden; background: linear-gradient(var(--bg), var(--blue) 34%); color: #fff; --link: #fff; }
-.end__cta { padding: var(--sec) 0; max-width: 50rem; }
+.end { position: relative; isolation: isolate; margin-top: var(--sec); overflow: hidden; }
+.end__cta { padding-bottom: calc(var(--sec) * .8); max-width: 50rem; }
 .end__cta h2 { font-size: var(--hero); }
-.end__cta .lead { color: #fff; margin: 24px 0 32px; max-width: 34em; }
-.end .btn { background: #fff; color: #0a1020; }
-.end .btn:hover { background: #dbe6ff; }
+.end__cta .lead { margin: 24px 0 32px; max-width: 34em; }
+/* The page ends on the name, cut by its own edge */
+.end__name { margin-top: clamp(28px, 4vw, 60px); margin-bottom: calc(clamp(12px, 5vw, 92px) * -1); }
 .end__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; padding-block: 20px 28px; }
 .end__foot nav { display: flex; flex-wrap: wrap; gap: 0 26px; }
 .end__foot nav a { text-decoration: none; padding: 12px 0; }
@@ -203,6 +217,8 @@ h1 { font-size: clamp(2.375rem, 1.1rem + 4vw, 4.75rem); max-width: 11.8em; }
   .split__head { position: static; }
 }
 @media (max-width: 760px) {
+  .hero__name { margin-top: 92px; }
+  .lit .lit__echo { stroke-width: 1px; }
   .hero__actions { gap: 2px; }
   .hero__actions .btn { padding: 0 20px; }
   .vows, .show { grid-template-columns: minmax(0, 1fr); }

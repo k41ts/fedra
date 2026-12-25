@@ -1,61 +1,24 @@
-/* Ambient light behind the hero and the closing section: soft pools of colour that drift slowly,
-   seen through slanted slats at the same angle as the letters of the wordmark. */
+/* Light inside the Fedra wordmark: soft pools of cyan and pink drift through the blue letters.
+   The SVG underneath carries a still gradient, so the name is whole without WebGL or scripts. */
 (() => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  /* Positions are in the units of the wordmark, 1896 wide and 338 high */
   const FRAG = `precision highp float;
-    uniform vec2 size, ptr, say; uniform float t, unit, foot, close, day; uniform vec3 bg, blue, cyan, hot;
-    float h1(float n){ return fract(sin(n * 91.345) * 47453.545); }
-    float pool(vec2 p, vec2 c, vec2 s){ vec2 d = (p - c) / s; return exp(-dot(d, d)); }
+    uniform vec2 size, ptr; uniform float t; uniform vec3 blue, cyan, hot;
+    float pool(vec2 p, float x, float y, float rx, float ry){ vec2 d = (p - vec2(x, y)) / vec2(rx, ry); return exp(-dot(d, d)); }
     void main(){
-      vec2 px = vec2(gl_FragCoord.x, size.y - gl_FragCoord.y);
-      float ratio = size.x / size.y;
-      float s = (px.x + px.y * .48) / unit;
-      float id = floor(s), f = fract(s);
-      /* Each slat bends the light behind it and sits a little higher or lower than the next */
-      vec2 p = px / size;
-      p.x += (f - .5) * unit / size.x * 2.6;
-      p.y += (h1(id) - .5) * .2 + .035 * sin(t * 1.7 + id * 1.3) - (f - .5) * .05;
-      p.x = (p.x - .5) * ratio;
-      float w = ratio * .5;
-      float y0 = close > .5 ? .62 : foot * .9;
-      float b = pool(p, vec2(w * (.42 + .16 * sin(t)), y0 - .12), vec2(w * .85, .4)) * 1.25
-              + pool(p, vec2(-w * (.7 + .12 * cos(t * .8)), y0 + .06), vec2(w * .75, .26)) * 1.1
-              + pool(p, vec2(0., y0), vec2(w * 1.5, .17)) * .9;
-      float c = pool(p, vec2(w * (.72 + .14 * cos(t * 1.1)), y0 - .3 + .06 * sin(t * .9)), vec2(w * .4, .2)) * .95
-              + pool(p, vec2(-w * (.25 + .3 * sin(t * .6)), y0 + .05), vec2(w * .3, .09)) * .5;
-      float r = pool(p, vec2(w * (.2 + .2 * sin(t * .7 + 2.)), y0 - .02 + .05 * cos(t)), vec2(w * .34, .13)) * .85
-              + pool(p, vec2(w * 1.02, y0 - .02), vec2(w * .2, .2)) * .7;
-      vec2 m = p - vec2((ptr.x - .5) * ratio, ptr.y);
-      c += exp(-dot(m, m) * 26.) * .5;
-      float edge = smoothstep(0., .07, f) * smoothstep(1., .9, f);
-      float lit = mix(.72, 1.06, f) * mix(.86, 1., edge);
-      /* Text keeps a quiet ground: the light starts beside it and below it */
-      vec2 at = px / size;
-      float text = (1. - smoothstep(say.x - .16, say.x + .16, at.x + (at.y - say.y) * .2)) * (1. - smoothstep(say.y - .12, say.y + .06, at.y));
-      float quiet = 1. - text * mix(mix(.72, .93, day), .96, close);
-      b *= quiet; c *= quiet; r *= quiet;
-      vec3 base = mix(bg, blue * mix(.5, .94, day), close);
-      float shade = mix(.55 + .75 * h1(id + 9.), 1., day * .6) * lit;
-      vec3 col = mix(base, blue, clamp(b * shade, 0., 1.));
-      col = mix(col, cyan, clamp(c * .8 * shade, 0., 1.));
-      col = mix(col, hot, clamp(r * mix(.95, .75, day) * shade, 0., .92));
-      float v = px.y / size.y;
-      if (close < .5) col = mix(col, bg, smoothstep(foot + (1. - foot) * .12, 1., v));
-      else col = mix(bg, col, smoothstep(.01, .19, v + (h1(id) - .5) * .06));
-      gl_FragColor = vec4(col, 1.);
+      vec2 p = vec2(gl_FragCoord.x, size.y - gl_FragCoord.y) * 1896. / size.x;
+      float c = pool(p, 1450. + 260. * sin(t), 110. + 40. * cos(t * 1.3), 330., 150.)
+              + pool(p, 380. + 230. * cos(t * .8), 300. - 50. * sin(t), 240., 90.) * .8
+              + pool(p, ptr.x * 1896., ptr.y * 338., 170., 170.) * .8;
+      float r = pool(p, 940. + 380. * sin(t * .6), 300. + 30. * cos(t), 230., 110.)
+              + pool(p, 1850. - 200. * cos(t * .7), 330., 170., 110.) * .8;
+      vec3 col = mix(blue, cyan, clamp(c, 0., 1.));
+      gl_FragColor = vec4(mix(col, hot, clamp(r, 0., 1.)), 1.);
     }`;
 
-  /* One small tile of grain keeps the wide gradients from banding */
-  const tile = document.createElement('canvas');
-  tile.width = tile.height = 160;
-  const tc = tile.getContext('2d');
-  const px = tc.createImageData(160, 160);
-  for (let i = 0; i < px.data.length; i += 4) { const v = Math.random() * 255; px.data.set([v, v, v, 255], i); }
-  tc.putImageData(px, 0, 0);
-  document.documentElement.style.setProperty('--grain', `url(${tile.toDataURL()})`);
-
   const start = (el) => {
-    const src = el.querySelector('.haze');
+    const src = el.querySelector('.lit__glow');
     const gl = src.getContext('webgl', { antialias: false });
     if (!gl) return;
     const sh = (type, code) => { const s = gl.createShader(type); gl.shaderSource(s, code); gl.compileShader(s); return s; };
@@ -72,18 +35,14 @@
     gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
     const U = (n) => gl.getUniformLocation(pr, n);
     const uT = U('t'), uP = U('ptr');
-    const word = el.querySelector('[data-word]');
-    const say = el.querySelector('[data-say]');
+    /* The canvas shows only through the letters */
+    const d = document.querySelector('#wm path').getAttribute('d');
+    const mask = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -76 1896 338"><path d="${d}"/></svg>`)}")`;
+    src.style.webkitMaskImage = src.style.maskImage = mask;
     const layout = () => {
-      const r = el.getBoundingClientRect();
-      src.width = Math.round(r.width); src.height = Math.round(r.height);
+      src.width = Math.max(1, src.clientWidth); src.height = Math.max(1, src.clientHeight);
       gl.viewport(0, 0, src.width, src.height);
       gl.uniform2f(U('size'), src.width, src.height);
-      gl.uniform1f(U('unit'), Math.max(26, r.width / 26));
-      gl.uniform1f(U('foot'), word ? (word.getBoundingClientRect().bottom - r.top) / r.height : 1);
-      gl.uniform1f(U('close'), word ? 0 : 1);
-      const q = say?.getBoundingClientRect();
-      gl.uniform2f(U('say'), q ? (q.right - r.left) / r.width : -1, q ? (q.bottom - r.top) / r.height : -1);
     };
     const paint = () => {
       const css = getComputedStyle(el);
@@ -92,8 +51,7 @@
         const f = x.length === 4 ? `#${[...x.slice(1)].map((k) => k + k).join('')}` : x;
         return [1, 3, 5].map((i) => parseInt(f.slice(i, i + 2), 16) / 255);
       };
-      for (const [n, v] of [['bg', '--bg'], ['blue', '--blue'], ['cyan', '--neon-1'], ['hot', '--neon-2']]) gl.uniform3f(U(n), ...rgb(v));
-      gl.uniform1f(U('day'), rgb('--bg')[0] > .5 ? 1 : 0);
+      for (const [n, v] of [['blue', '--blue'], ['cyan', '--neon-1'], ['hot', '--neon-2']]) gl.uniform3f(U(n), ...rgb(v));
     };
     let time = 9, raf = 0, last = 0, seen = false, paused = false;
     const ptr = { x: .5, y: -2, tx: .5, ty: -2 };
@@ -116,12 +74,12 @@
       if (go && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
       if (!go && raf) { cancelAnimationFrame(raf); raf = 0; }
     };
-    const glitch = el.querySelector('.hero__name');
+    const glitch = el.querySelector('.lit');
     glitch?.addEventListener('pointerenter', () => glitch.classList.add('zap'));
-    glitch?.addEventListener('animationend', () => glitch.classList.remove('zap'));
+    glitch?.addEventListener('animationend', (e) => { if (e.animationName === 'zap-a') glitch.classList.remove('zap'); });
     const refresh = () => { layout(); paint(); draw(); };
     refresh();
-    el.classList.add('hazy');
+    el.classList.add('glows');
 
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(el);
     new ResizeObserver(refresh).observe(el);
@@ -129,7 +87,7 @@
     src.addEventListener('webglcontextlost', () => { paused = true; run(); });
     el.addEventListener('pointermove', (e) => {
       if (e.pointerType !== 'mouse') return;
-      const r = el.getBoundingClientRect();
+      const r = src.getBoundingClientRect();
       ptr.tx = (e.clientX - r.left) / r.width; ptr.ty = (e.clientY - r.top) / r.height;
     });
     const btn = el.querySelector('[data-pause]');
