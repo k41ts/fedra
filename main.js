@@ -39,6 +39,12 @@
   addEventListener('scroll', ground, { passive: true });
   ground();
 
+  /* Beside the list there is always one answer, so the open row cannot be closed there */
+  const wide = matchMedia('(min-width: 1021px)');
+  $$('[data-pick] summary').forEach((s) => s.addEventListener('click', (e) => { if (wide.matches && s.parentElement.open) e.preventDefault(); }));
+  const keepOne = () => { if (wide.matches && !$('[data-pick] [open]')) $('[data-pick] details').open = true; };
+  if ($('[data-pick]')) wide.addEventListener('change', keepOne);
+
   /* Menu */
   const menu = $('[data-menu]');
   if (menu) {
